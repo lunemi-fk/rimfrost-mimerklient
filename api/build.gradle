@@ -3,11 +3,11 @@ plugins {
 }
 
 dependencies {
-    compileOnly libs.lombok
-    annotationProcessor(libs.lombok)
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
 
     // rdl-utils
-    api libs.mimer.datamodels
+    api 'se.fk.mimer.models:models-v1:1.0.7'
 
     testImplementation platform( 'org.junit:junit-bom:5.10.0' )
     testImplementation 'org.junit.jupiter:junit-jupiter'

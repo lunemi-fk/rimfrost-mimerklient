@@ -2,9 +2,6 @@ pluginManagement {
     repositories {
         maven { url = uri(downloadURL) }
     }
-    plugins {
-        id 'version-catalog'
-    }
 }
 
 dependencyResolutionManagement {
@@ -13,13 +10,6 @@ dependencyResolutionManagement {
     repositories {
         mavenLocal()
         maven { url = uri(downloadURL) }
-    }
-    versionCatalogs {
-        create( "libs" ) {
-            library( "lombok", "org.projectlombok:lombok:1.18.38" )
-            library( "mimer.datamodels", "se.fk.mimer.models:models-v1:1.0.7" )
-            library( "mimer.fixtures", "se.fk.mimer.test-fixtures:test-fixtures-v1:1.0.7" )
-        }
     }
 }
 
