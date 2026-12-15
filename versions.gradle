@@ -1,4 +1,4 @@
-return [
+ext.versions = [
     openApiGenerator  : '7.26.0',
     lombok            : '1.18.38',
     mimerModels       : '1.0.7',

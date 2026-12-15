@@ -1,6 +1,6 @@
-pluginManagement {
-    def versions = new GroovyShell().evaluate(file('versions.gradle'))
+apply from: 'versions.gradle'
 
+pluginManagement {
     repositories {
         maven { url = uri(downloadURL) }
     }
