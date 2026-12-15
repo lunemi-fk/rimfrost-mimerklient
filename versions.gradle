@@ -1,0 +1,10 @@
+return [
+    openApiGenerator  : '7.26.0',
+    lombok            : '1.18.38',
+    mimerModels       : '1.0.7',
+    mimerFixtures     : '1.0.7',
+    jackson           : '2.19.2',
+    junitApi          : '5.10.0',
+    junitImplementation : '5.14.3',
+    mockito           : '5.23.0'
+]

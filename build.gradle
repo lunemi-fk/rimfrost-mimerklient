@@ -1,4 +1,8 @@
+ext.versions = new GroovyShell().evaluate(file('versions.gradle'))
+version = versions.project
+
 subprojects {
+    version = rootProject.ext.versions.project
     apply plugin: 'java'
     apply plugin: 'java-library'
     apply plugin: 'maven-publish'

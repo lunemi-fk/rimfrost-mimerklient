@@ -1,6 +1,12 @@
 pluginManagement {
+    def versions = new GroovyShell().evaluate(file('versions.gradle'))
+
     repositories {
         maven { url = uri(downloadURL) }
+    }
+
+    plugins {
+        id 'org.openapi.generator' version versions.openApiGenerator
     }
 }
 

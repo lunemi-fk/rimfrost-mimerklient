@@ -1,30 +1,32 @@
 plugins {
     id 'jacoco'
-    id "org.openapi.generator" version "7.26.0"
+    id 'org.openapi.generator'
 }
+
+def versions = rootProject.ext.versions
 
 dependencies {
     //Project
     implementation project( ':api' )
 
     // Jackson
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.19.2'
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.19.2'
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${versions.jackson}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${versions.jackson}"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:${versions.jackson}"
 
     // Lombok
-    compileOnly 'org.projectlombok:lombok:1.18.38'
-    annotationProcessor 'org.projectlombok:lombok:1.18.38'
-    testCompileOnly 'org.projectlombok:lombok:1.18.38'
-    testAnnotationProcessor 'org.projectlombok:lombok:1.18.38'
+    compileOnly "org.projectlombok:lombok:${versions.lombok}"
+    annotationProcessor "org.projectlombok:lombok:${versions.lombok}"
+    testCompileOnly "org.projectlombok:lombok:${versions.lombok}"
+    testAnnotationProcessor "org.projectlombok:lombok:${versions.lombok}"
 
     // Tests
-    testImplementation 'se.fk.mimer.test-fixtures:test-fixtures-v1:1.0.7'
-    testImplementation( platform( "org.junit:junit-bom:5.14.3" ) )
+    testImplementation "se.fk.mimer.test-fixtures:test-fixtures-v1:${versions.mimerFixtures}"
+    testImplementation platform("org.junit:junit-bom:${versions.junitImplementation}")
     testImplementation( "org.junit.jupiter:junit-jupiter" )
     testRuntimeOnly( "org.junit.platform:junit-platform-launcher" )
-    testImplementation("org.mockito:mockito-core:5.23.0")
-    testImplementation("org.mockito:mockito-junit-jupiter:5.23.0")
+    testImplementation("org.mockito:mockito-core:${versions.mockito}")
+    testImplementation("org.mockito:mockito-junit-jupiter:${versions.mockito}")
 }
 
 publishing {

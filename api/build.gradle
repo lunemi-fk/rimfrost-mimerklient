@@ -2,14 +2,16 @@ plugins {
     id 'jacoco'
 }
 
+def versions = rootProject.ext.versions
+
 dependencies {
-    compileOnly 'org.projectlombok:lombok:1.18.38'
-    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+    compileOnly "org.projectlombok:lombok:${versions.lombok}"
+    annotationProcessor "org.projectlombok:lombok:${versions.lombok}"
 
     // rdl-utils
-    api 'se.fk.mimer.models:models-v1:1.0.7'
+    api "se.fk.mimer.models:models-v1:${versions.mimerModels}"
 
-    testImplementation platform( 'org.junit:junit-bom:5.10.0' )
+    testImplementation platform("org.junit:junit-bom:${versions.junitApi}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
